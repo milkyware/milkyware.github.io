@@ -21,6 +21,11 @@ end
 # versions affected by the 2025-2026 Nokogiri/libxml2 advisories.
 gem "nokogiri", ">= 1.19.5"
 
+# Only a transitive dependency, but floored so the lockfile cannot resolve to
+# versions affected by the 2026 addressable advisories (CVE-2026-141525 to
+# CVE-2026-141539), which are fixed in 2.10.0.
+gem "addressable", ">= 2.10.0"
+
 # Windows and JRuby do not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.
 platforms :mingw, :x64_mingw, :mswin, :jruby do

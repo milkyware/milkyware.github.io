@@ -37,6 +37,8 @@ search: true
 enable_copy_code_button: true
 include:
   - _pages
+  # dot-directories are skipped unless listed here; holds /.well-known/tdmrep.json
+  - .well-known
 plugins:
   - jekyll-feed
   - jekyll-gist
@@ -45,6 +47,14 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jemoji
+
+# Feed
+# Keep the generated Atom feed to titles, summaries and links. Without this the
+# feed is a single file containing every post in full, which is the cheapest
+# possible bulk copy of the blog. Individual posts can opt back in with
+# `feed: { excerpt_only: false }` in their front matter.
+feed:
+  excerpt_only: true
 
 # Analytics
 analytics:
@@ -83,6 +93,9 @@ footer:
     - label: Website
       icon: fas fa-globe-europe
       url: https://milkyware.github.io
+    - label: Licence
+      icon: fas fa-fw fa-balance-scale
+      url: /licence/
     - label: "Cloud icons created by Vectorslab - Flaticon"
       url: "https://www.flaticon.com/free-icons/cloud"
 

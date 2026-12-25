@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "blogger": {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "color": "#7fd88f",
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        },
+      ]
+    },
+    "proofreader": {
+      "model": "opencode-go/glm-5.3-flash#high",
+      "mode": "subagent",
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        },
+      ]
+    },
+  }
+}

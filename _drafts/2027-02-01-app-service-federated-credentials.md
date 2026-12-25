@@ -28,7 +28,7 @@ The subject must be the managed identity's object (principal) ID, not its client
 
 You need Terraform 1.5 or later, the Azure CLI, a subscription you can deploy into, and permission to create app registrations. Because `User.Read.All` is a Microsoft Graph app role, granting admin consent also takes the **Privileged Role Administrator** role or an equivalent custom role. For a second tenant, the administrator who approves consent needs the same role.
 
-The configuration constrains `azuread` to 3.x and `azurerm` to 5.x; the runs shown here used `azuread` 3.10.0 and `azurerm` 5.16.0. Snippets here are excerpts: the provider blocks, variables, data sources, resource group, service plan and outputs are in the sample repository.
+The configuration constrains `azuread` to 3.x and `azurerm` to 5.x; the runs shown here used `azuread` 3.10.0 and `azurerm` 5.16.0. Snippets here are excerpts: the provider blocks, variables, remaining data sources, resource group, service plan and outputs are in the sample repository.
 
 ## Building the Terraform
 
@@ -93,8 +93,8 @@ The App Service carries the identity and the three settings the verification scr
 ```terraform
 resource "azurerm_linux_web_app" "this" {
   name                = "web-${var.prefix}-${random_string.suffix.result}"
-  resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
+  resource_group_name = azurerm_resource_group.this.name
   service_plan_id     = azurerm_service_plan.this.id
 
   identity {
@@ -137,7 +137,7 @@ python3 verify.py
 
 ## Verifying the Token Exchange
 
-The script first gets a managed identity token for `api://AzureADTokenExchange` from the App Service endpoint and reads the home tenant from its `tid` claim. It then exchanges the identity token at that tenant's token endpoint with the app registration's client ID, prints the scopes in the resulting Graph token and lists users with it:
+The script first gets a managed identity token for `api://AzureADTokenExchange` from the App Service endpoint and reads the home tenant from its `tid` claim. It then exchanges the identity token at that tenant's token endpoint with the app registration's client ID, prints the token's app roles (labelled `scopes` in the script's output) and lists users with it:
 
 ```plaintext
 1. Requesting a managed identity token for api://AzureADTokenExchange

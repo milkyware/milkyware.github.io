@@ -1,4 +1,7 @@
 # rubyzip cannot be updated while jekyll-remote-theme requires rubyzip < 3.0.
 # Exposure is limited to theme archives fetched from GitHub over HTTPS at build
-# time. Remove this entry when jekyll-remote-theme allows rubyzip 3.x.
+# time. Remove these entries when jekyll-remote-theme allows rubyzip 3.x
+# (github-pages 233 pins jekyll-remote-theme 0.6.2, which allows rubyzip < 4.0).
 CVE-2026-85396
+GHSA-fmhr-2h97-2qjq
+GHSA-8r6w-687c-6m4x

@@ -128,8 +128,11 @@ band rather than at either edge.
 - Code blocks count towards the total, so they have to earn their place. Around
   a quarter of a typical post's words are code. If a block is neither run nor
   instructive, delete it and describe the outcome in a sentence.
-- `## Wrapping Up` is one or two short paragraphs. It is not a second summary of
-  every section.
+- `## Wrapping Up` runs 80–130 words across up to three short paragraphs. It
+  is a standalone summary: a reader who skipped the body should still learn
+  what the technique enables, what was demonstrated and what it removes, and
+  what still remains. Recapping the demonstrated outcome is wanted;
+  re-narrating each section is not.
 
 Measure with the `post-word-count` skill rather than eyeballing, and report both
 the word count and the read time at Gate 3.
@@ -167,6 +170,16 @@ the word count and the read time at Gate 3.
 - The closing heading is always `## Wrapping Up`. Never "Conclusion", "Summary",
   or "Final thoughts"; those are legacy headings in older posts and must not be
   copied.
+- Structure `## Wrapping Up` as a standalone summary, in this order:
+  1. one sentence on what the technique enables, phrased to stand alone —
+     never "That demonstrates", which points at the body;
+  2. what the post demonstrated, quoting the captured evidence (verified
+     tokens, permissions, outputs), not an abstract restatement of the
+     mechanism;
+  3. the benefit as operational work removed (storing, rotating, refreshing),
+     stated generically — do not assume the reader's existing setup;
+  4. the honest remainder in one sentence, then the payoff, then the
+     one-sentence sign-off tied to the post's subject.
 - Headings use Pascal Case: capitalise every word except articles, coordinating
   conjunctions and short prepositions (`a`, `an`, `the`, `and`, `or`, `for`,
   `with`, `into`, `to`). Keep acronyms and product names as their vendor spells

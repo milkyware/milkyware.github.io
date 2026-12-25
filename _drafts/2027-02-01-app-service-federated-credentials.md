@@ -193,6 +193,8 @@ The Terraform and verification script described in this post live in one reposit
 
 ## Wrapping Up
 
-Federated credentials replace a copied client secret with a trust relationship between an app registration and a managed identity, and the Terraform fits in a handful of resources. The multi-tenant part still needs a consent step in each tenant, but the same registration and the same managed identity then serve every tenant that has accepted it.
+Federated credentials give the App Service's managed identity a way to call Microsoft Graph without a client secret. The Terraform in this post provisions that trust as a set of declarative resources, so the app registration, identity and federated credential can be managed together rather than maintaining a secret lifecycle alongside them.
 
-Thanks for reading, and I hope this saves you a secret rotation or two.
+The verification demonstrated the complete exchange: tokens carrying `User.Read.All` and successful user queries in both the home tenant and a consenting second tenant. It also confirmed that the app registration has no password credentials. That removes the need to store, rotate and refresh application secrets while keeping the API permissions managed by Entra ID.
+
+Admin consent is still required in each tenant before a token can be issued there. Once that is in place, the same registration and the same managed identity can serve every tenant that accepts it, without a separate secret to manage for each one. Thanks for reading — I hope this helps you retire a few secrets of your own.
